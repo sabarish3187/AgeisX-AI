@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Aegis : AI-Driven Fraud detection platform
 
 <p align="center">
@@ -173,3 +174,7 @@ Required secrets:
 - Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, conventions, and the PR checklist.
 - To report a vulnerability, see [SECURITY.md](SECURITY.md). Please do not open public issues for security reports.
 - Licensed under the [MIT License](LICENSE).
+=======
+# IntentLock-
+An AI-powered cybersecurity platform for intelligent threat detection, security analysis, and real-time threat intelligence.
+>>>>>>> 394ef5cc33358cb6fa0087554f40188801fb9808
