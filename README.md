@@ -1,8 +1,7 @@
-<<<<<<< HEAD
-# Aegis : AI-Driven Fraud detection platform
+# IntentLock – AI-Driven Fraud Detection Platform
 
 <p align="center">
-  <img src="assets/aegis-banner.svg" alt="AEGIS banner" width="100%" />
+  <img src="assets/aegis-banner.svg" alt="IntentLock banner" width="100%" />
 </p>
 
 <p align="center">
@@ -10,8 +9,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lalitofficial/AEGIS/actions/workflows/ci.yml"><img src="https://github.com/lalitofficial/AEGIS/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/sabarish3187/IntentLock-/actions/workflows/ci.yml">
+    <img src="https://github.com/sabarish3187/IntentLock-/actions/workflows/ci.yml/badge.svg" alt="CI" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
+  </a>
 </p>
 
 <p align="center">
@@ -19,162 +22,323 @@
   <img src="https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white" alt="Nginx" />
   <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
   <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="Postgres" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/Docker%20Hub-Registry-0db7ed?style=flat-square&logo=docker&logoColor=white" alt="Docker Hub" />
   <br/>
   <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/SQLAlchemy-CA1F26?style=flat-square&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
   <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
-  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
-  <img src="https://img.shields.io/badge/Tailwind-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind" />
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="Scikit-learn" />
   <img src="https://img.shields.io/badge/Node-20-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js" />
 </p>
 
-AEGIS combines real-time transaction analysis, risk scoring, and graph-based anomaly detection with a modern analyst dashboard. It is designed to surface high-risk activity early, explain why it is risky, and streamline investigation workflows.
+IntentLock is an AI-powered fraud detection and risk intelligence platform that combines transaction analysis, machine learning-based risk scoring, and graph-based anomaly detection.
+
+It is designed to identify suspicious activities, highlight high-risk transactions, explain potential threats, and help analysts investigate fraud more effectively.
 
 ## Contents
+
 - Overview
-- Highlights
-- Visual overview
+- Key Features
+- Visual Overview
 - Architecture
-- Repo structure
-- Getting started
+- Repository Structure
+- Getting Started
 - Configuration
-- API surface
-- Testing and quality
-- Docker and deployment
-- Contributing, security, and license
+- API Endpoints
+- Testing
+- Docker and Deployment
+- Roadmap
+- Contributing
+- Security and License
 
 ## Overview
-AEGIS is a full-stack fraud detection platform with a FastAPI backend and a React-based analyst experience. It blends ML scoring, graph intelligence, and alert workflows to provide a clear, explainable picture of risk across accounts and transactions.
 
-## Highlights
-- Real-time fraud analysis with ML-powered confidence scoring
-- Risk profiling and automated status classification
-- Graph intelligence for ring detection and network anomalies
-- Alerting and case workflows for investigations
-- Metrics dashboard for fraud KPIs and system health
+IntentLock is a full-stack fraud detection platform with a FastAPI backend and a modern React-based analyst dashboard.
 
-## Visual overview
+It combines machine learning, graph intelligence, risk profiling, and alert management to provide an explainable view of suspicious transactions and account activities.
+
+## Key Features
+
+- **AI-Powered Fraud Detection:** Analyze transactions using machine learning.
+- **Risk Scoring:** Identify and classify potentially suspicious activities.
+- **Graph Intelligence:** Detect suspicious relationships and network anomalies.
+- **Fraud Alerts:** Highlight high-risk transactions for investigation.
+- **Analyst Dashboard:** Monitor fraud metrics and system activity.
+- **Investigation Workflows:** Support fraud analysis and case management.
+
+## Visual Overview
+
 <p align="center">
-  <img src="assets/metrics.svg" alt="AEGIS metrics preview" width="100%" />
+  <img src="assets/metrics.svg" alt="IntentLock metrics preview" width="100%" />
 </p>
 
-## Signal flow
+## Signal Flow
+
 <p align="center">
-  <img src="assets/flow.svg" alt="AEGIS signal flow" width="100%" />
+  <img src="assets/flow.svg" alt="IntentLock signal flow" width="100%" />
 </p>
 
-## Deployment topology
+## Deployment Topology
+
 <p align="center">
-  <img src="assets/deployment.svg" alt="AEGIS deployment topology" width="100%" />
+  <img src="assets/deployment.svg" alt="IntentLock deployment topology" width="100%" />
 </p>
 
 ## Architecture
+
 ```mermaid
 flowchart LR
-  Analyst[Analyst Dashboard] -->|HTTPS| Nginx
-  Nginx --> Frontend[React/Vite SPA]
-  Frontend -->|/api/v1| API[FastAPI API]
-  API --> DB[(Postgres)]
-  API --> ML[ML Models: Fraud Detector, Risk Scorer, Graph GNN]
-  API --> Logs[(Logs)]
+    Analyst[Analyst Dashboard] -->|HTTPS| Nginx
+    Nginx --> Frontend[React / Vite Frontend]
+    Frontend -->|API Requests| API[FastAPI Backend]
+    API --> DB[(PostgreSQL)]
+    API --> ML[Machine Learning Models]
+    ML --> Fraud[Fraud Detection]
+    ML --> Risk[Risk Scoring]
+    ML --> Graph[Graph Anomaly Detection]
+    API --> Logs[(Application Logs)]
 ```
 
-## Repo structure
-- `api/`: FastAPI API, ML models, database layer, and tests — see [api/README.md](api/README.md).
-- `frontend/`: React/Vite frontend for dashboards and monitoring — see [frontend/README.md](frontend/README.md).
+## Repository Structure
 
-## Getting started
+```text
+IntentLock/
+│
+├── api/
+│   ├── app/
+│   ├── tests/
+│   ├── requirements-dev.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── assets/
+│   ├── aegis-banner.svg
+│   ├── metrics.svg
+│   ├── flow.svg
+│   └── deployment.svg
+│
+├── .github/
+│   └── workflows/
+│
+├── docker-compose.yml
+├── README.md
+└── LICENSE
+```
+
+*The structure above is a representative overview. Some files and folders may differ depending on your current implementation.*
+
+## Getting Started
+
 ### Requirements
+
 - Python 3.11
-- Node.js 20
+- Node.js 20 or later
+- npm
+- Git
 - Docker (optional)
 
-### Local development
-#### API
-1. `cd api`
-2. `cp .env.example .env`
-3. `python -m venv .venv && source .venv/bin/activate`
-4. `pip install -r requirements-dev.txt`
-5. `uvicorn app.main:app --reload`
+### 1. Clone the Repository
 
-#### Frontend
-1. `cd frontend`
-2. `npm install`
-3. `npm run dev`
+```bash
+git clone https://github.com/sabarish3187/IntentLock-.git
+cd IntentLock-
+```
 
-### Docker (production)
-1. `docker compose up --build`
-2. Frontend: `http://localhost:3000`
-3. API: `http://localhost:8000`
+### 2. Backend Setup
 
-### Docker (dev workflow)
-1. `docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build`
-2. Frontend (Vite dev): `http://localhost:3000`
-3. API (reload): `http://localhost:8000`
+Open a terminal:
+
+```bash
+cd api
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+Create your environment file:
+
+```bash
+copy .env.example .env
+```
+
+Start the backend:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Backend URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 3. Frontend Setup
+
+Open a second terminal:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+Frontend URL:
+
+```text
+http://localhost:3000
+```
 
 ## Configuration
-- API settings live in `api/.env` (see `api/.env.example`).
-- Key variables: `DATABASE_URL`, `SECRET_KEY`, `API_KEY`, `MODEL_PATH`, `FRAUD_DETECTION_THRESHOLD`.
-- Frontend can override the API base URL with `VITE_API_URL` (defaults to `/api/v1`).
-- For local dev, set `VITE_API_KEY` to match `API_KEY`.
 
-## API surface
-- `GET /health`
-- `GET /api/v1/dashboard/metrics`
-- `GET /api/v1/fraud/alerts`
-- `POST /api/v1/fraud/analyze`
-- `GET /api/v1/accounts/monitored`
-- `GET /api/v1/compliance/frameworks`
+Backend configuration is managed through:
 
-## Testing and quality
-- Backend: `pytest` (runs against a throwaway SQLite database), `ruff check .`, `ruff format --check .` — all from `api/`.
-- Frontend: `npm run lint`, `npm test` (Vitest), `npm run build` — all from `frontend/`.
-- CI (`.github/workflows/ci.yml`) runs the same checks on every push and pull request; Docker images are published only after CI passes on `main`.
-
-## Docker and deployment
-- Dev uses `docker-compose.dev.yml` overrides (bind mounts, hot reload, Vite dev server).
-- Prod uses `docker-compose.yml` or `docker-compose.prod.yml` (immutable images + Nginx).
-- Config moves via env vars and CI/CD (local `.env` files for dev, real secrets in prod).
-
-## Publishing containers
-1. Build and tag images:
-```
-docker build -t <dockerhub_user>/aegis-api:1.0.0 -f api/Dockerfile .
-docker build -t <dockerhub_user>/aegis-frontend:1.0.0 -f frontend/Dockerfile frontend
-```
-2. Push images:
-```
-docker push <dockerhub_user>/aegis-api:1.0.0
-docker push <dockerhub_user>/aegis-frontend:1.0.0
-```
-3. In prod, run with Docker Hub images:
-```
-DOCKERHUB_USERNAME=<dockerhub_user> IMAGE_TAG=1.0.0 \
-  docker compose -f docker-compose.prod.yml up -d
+```text
+api/.env
 ```
 
-## Docker Hub CI (GitHub Actions)
-This repo includes `.github/workflows/dockerhub.yml` to build and push images on `main`.
-Required secrets:
-- `DOCKERHUB_USERNAME`
-- `DOCKERHUB_TOKEN` (a Docker Hub access token)
+Refer to:
+
+```text
+api/.env.example
+```
+
+Depending on your implementation, configuration variables may include:
+
+- `DATABASE_URL`
+- `SECRET_KEY`
+- `API_KEY`
+- `MODEL_PATH`
+- `FRAUD_DETECTION_THRESHOLD`
+
+Frontend configuration may use:
+
+- `VITE_API_URL`
+- `VITE_API_KEY`
+
+Never commit real passwords, API keys, or secret environment variables to GitHub.
+
+## API Endpoints
+
+The following are example endpoints documented for the platform:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Check API health |
+| GET | `/api/v1/dashboard/metrics` | Retrieve dashboard metrics |
+| GET | `/api/v1/fraud/alerts` | Retrieve fraud alerts |
+| POST | `/api/v1/fraud/analyze` | Analyze a transaction |
+| GET | `/api/v1/accounts/monitored` | Retrieve monitored accounts |
+| GET | `/api/v1/compliance/frameworks` | Retrieve compliance frameworks |
+
+Check the running API documentation at `/docs` for the actual available endpoints.
+
+## Testing and Quality
+
+### Backend
+
+From the `api/` directory:
+
+```bash
+pytest
+```
+
+### Frontend
+
+From the `frontend/` directory:
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+Run only the commands supported by the scripts configured in your project.
+
+## Docker and Deployment
+
+If Docker Compose is configured:
+
+```bash
+docker compose up --build
+```
+
+Typical development URLs:
+
+- Frontend: `http://localhost:3000`
+- Backend: `http://localhost:8000`
+
+Actual ports depend on your Docker Compose configuration.
 
 ## Roadmap
-- Model training pipeline with real datasets, scheduled evaluations, and drift alerts (the bundled fraud detector currently falls back to an untrained placeholder model when no artifact exists in `MODEL_PATH`)
-- Rate limiting and per-client API key management
-- Redis-backed caching (currently in-memory per process)
-- Streaming ingest (Kafka/PubSub) for near-real-time decisioning
-- Pluggable rules engine for policy-based overrides
-- Analyst case timeline with evidence attachments and notes
 
-## Contributing, security, and license
-- Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for setup, conventions, and the PR checklist.
-- To report a vulnerability, see [SECURITY.md](SECURITY.md). Please do not open public issues for security reports.
-- Licensed under the [MIT License](LICENSE).
-=======
-# IntentLock-
-An AI-powered cybersecurity platform for intelligent threat detection, security analysis, and real-time threat intelligence.
->>>>>>> 394ef5cc33358cb6fa0087554f40188801fb9808
+Potential future improvements:
+
+- Advanced machine learning models and model evaluation.
+- Real-time transaction monitoring.
+- Improved fraud ring detection.
+- Explainable AI-based risk analysis.
+- Advanced investigation and case management.
+- Redis-backed caching.
+- Streaming transaction ingestion.
+- Enhanced authentication and API security.
+
+## Contributing
+
+Contributions, suggestions, and improvements are welcome.
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Test your implementation.
+5. Submit a pull request.
+
+## Security
+
+If you discover a security vulnerability, please report it responsibly rather than publishing sensitive details in a public issue.
+
+## License
+
+This project is licensed under the MIT License, subject to the availability of the `LICENSE` file in this repository.
+
+---
+
+<p align="center">
+  <strong>IntentLock – Detect Fraud. Understand Risk. Protect Trust.</strong>
+</p>
