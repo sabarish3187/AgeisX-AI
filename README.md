@@ -1,4 +1,4 @@
-#AGEISX – AI-Driven Fraud Detection Platform
+#AGEIS – AI-Driven Fraud Detection Platform
 
 <p align="center">
   <img src="assets/aegis-banner.svg" alt="IntentLock banner" width="100%" />
