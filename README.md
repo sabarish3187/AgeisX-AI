@@ -33,7 +33,7 @@
   <img src="https://img.shields.io/badge/Node-20-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js" />
 </p>
 
-IntentLock is an AI-powered fraud detection and risk intelligence platform that combines transaction analysis, machine learning-based risk scoring, and graph-based anomaly detection.
+Ageis is an AI-powered fraud detection and risk intelligence platform that combines transaction analysis, machine learning-based risk scoring, and graph-based anomaly detection.
 
 It is designed to identify suspicious activities, highlight high-risk transactions, explain potential threats, and help analysts investigate fraud more effectively.
 
@@ -55,7 +55,7 @@ It is designed to identify suspicious activities, highlight high-risk transactio
 
 ## Overview
 
-IntentLock is a full-stack fraud detection platform with a FastAPI backend and a modern React-based analyst dashboard.
+Ageis is a full-stack fraud detection platform with a FastAPI backend and a modern React-based analyst dashboard.
 
 It combines machine learning, graph intelligence, risk profiling, and alert management to provide an explainable view of suspicious transactions and account activities.
 
@@ -104,7 +104,7 @@ flowchart LR
 ## Repository Structure
 
 ```text
-IntentLock/
+Ageis/
 │
 ├── api/
 │   ├── app/
