@@ -101,6 +101,12 @@ flowchart LR
     API --> Logs[(Application Logs)]
 ```
 
+User → CloudFront → S3 (React dashboard)
+  │
+  └→ API Gateway → ECS Fargate (FastAPI + ML models)
+                        ├→ RDS PostgreSQL (data)
+                        └→ CloudWatch (logs)
+
 ## Repository Structure
 
 ```text
