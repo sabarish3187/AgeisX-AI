@@ -26,6 +26,7 @@ function App() {
           <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-0'} mt-16`}>
             <div className="p-6">
               <Routes>
+                <Route path="/live-demo" element={<LiveDemo />} />
                 <Route path="/" element={<Navigate to="/dashboard" />} />
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/fraud-alerts" element={<FraudAlerts />} />
