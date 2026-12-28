@@ -32,12 +32,12 @@ class FraudDetectionService:
         transaction_data: dict, features: dict, confidence: float
     ) -> list[str]:
         indicators = []
-        if features.get("new_device", 0) == 1:
-            indicators.append("New device")
-        if features.get("vpn_usage", 0) == 1:
-            indicators.append("VPN usage")
-        if features.get("amount", 0) > 10000:
-            indicators.append("High-value transaction")
+        if features.get("failed_login_attempts", 0) >= 2:
+            indicators.append("Several failed logins")
+        if features.get("distance_from_home", 0) > 100:
+            indicators.append("Far from usual location")
+        if features.get("transaction_velocity", 0) >= 5:
+            indicators.append("Many payments in a short time")
         return indicators
 
     @staticmethod
