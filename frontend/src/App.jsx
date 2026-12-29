@@ -24,7 +24,7 @@ function App() {
         <div className="flex relative z-10">
           <Sidebar isOpen={sidebarOpen} />
           
-          <main className={`flex-1 transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-0'} mt-16`}>
+          <main className={`flex-1 min-w-0 transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-0'} mt-16`}>
             <div className="p-6">
               <Routes>
                 <Route path="/live-demo" element={<LiveDemo />} />
