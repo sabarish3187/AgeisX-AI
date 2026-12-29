@@ -13,6 +13,7 @@ const Sidebar = ({ isOpen }) => {
   
   const menuItems = [
     { path: '/live-demo', label: 'Live Demo', icon: Shield },
+    { path: '/investigate', label: 'Investigation', icon: Database },
     { path: '/dashboard', label: 'Command Center', icon: LayoutDashboard },
     { path: '/fraud-alerts', label: 'Fraud Triage', icon: AlertTriangle },
     { path: '/risk-analysis', label: 'Risk Signals', icon: Shield },

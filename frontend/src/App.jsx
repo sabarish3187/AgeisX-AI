@@ -1,3 +1,4 @@
+import Investigate from './pages/Investigate';
 import LiveDemo from './pages/LiveDemo';
 import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
@@ -27,6 +28,7 @@ function App() {
             <div className="p-6">
               <Routes>
                 <Route path="/live-demo" element={<LiveDemo />} />
+                <Route path="/investigate" element={<Investigate />} />
                 <Route path="/" element={<Navigate to="/dashboard" />} />
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/fraud-alerts" element={<FraudAlerts />} />
