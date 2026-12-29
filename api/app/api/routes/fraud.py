@@ -1,3 +1,5 @@
+import os
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
@@ -97,3 +99,46 @@ async def update_alert_status(
     db.add(audit_log)
     db.commit()
     return {"message": "Status updated successfully", "alert": alert}
+
+
+@router.get("/rings")
+async def get_fraud_rings(db: Session = Depends(get_db)):
+    """Group flagged accounts that share a device or IP address"""
+    links: dict[str, set[str]] = {}
+    for alert in FraudDetectionService.get_recent_alerts(db, limit=200):
+        data = alert.meta_data or {}
+        for key, label in (("device_id", "Device"), ("ip_address", "IP")):
+            if data.get(key):
+                links.setdefault(f"{label} {data[key]}", set()).add(alert.customer_id)
+    return [{"shared": k, "accounts": sorted(v)} for k, v in links.items() if len(v) > 1]
+
+
+@router.get("/summary")
+def get_case_summary(db: Session = Depends(get_db)):
+    """Short case report for the latest alert. Uses Bedrock only if BEDROCK_MODEL_ID is set."""
+    alerts = FraudDetectionService.get_recent_alerts(db, limit=1)
+    if not alerts:
+        return {"source": "none", "summary": "No alerts yet."}
+    a = alerts[0]
+    facts = (
+        f"Customer {a.customer_id} attempted a payment of Rs {a.amount:,.0f}. "
+        f"Risk score {a.risk_score}/100, status {a.status}. "
+        f"Warning signs: {', '.join(a.indicators) or 'none recorded'}."
+    )
+    model_id = os.getenv("BEDROCK_MODEL_ID")
+    if model_id:
+        try:
+            import boto3
+
+            client = boto3.client("bedrock-runtime")
+            reply = client.converse(
+                modelId=model_id,
+                messages=[{"role": "user", "content": [{"text":
+                    "Write a 3 sentence fraud case note using only these facts, "
+                    f"then suggest one next step. {facts}"}]}],
+                inferenceConfig={"maxTokens": 250},
+            )
+            return {"source": "Amazon Bedrock", "summary": reply["output"]["message"]["content"][0]["text"]}
+        except Exception as e:
+            logger.error(f"Bedrock summary failed: {e}")
+    return {"source": "Template", "summary": f"{facts} Next step: verify with the customer."}
