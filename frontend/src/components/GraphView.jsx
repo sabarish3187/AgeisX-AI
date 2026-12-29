@@ -25,7 +25,7 @@ const GraphView = () => {
 
             const data = await graphService.getGraphData();
             if (!isMounted) return;
-            setGraphData(data || { nodes: [], edges: [] });
+            setGraphData(data?.nodes?.length ? data : fraudGraphData);
         };
 
         loadGraph();
